@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLINK WhatsApp AI &amp; LO System — Interactive Visual Flow</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+    }
+    .chip-primary {
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .chip-success {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .chip-warning {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .chip-error {
+      background: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .chip-chart2 {
+      background: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 35%, transparent);
+    }
+    .chip-chart4 {
+      background: color-mix(in srgb, var(--chart-4) 15%, transparent);
+      color: var(--chart-4);
+      border: 1px solid color-mix(in srgb, var(--chart-4) 35%, transparent);
+    }
+    .node-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .node-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .node-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+      background: color-mix(in srgb, var(--primary) 6%, var(--card));
+    }
+    .node-card.branch-warn {
+      border-style: dashed;
+      border-color: color-mix(in srgb, var(--warning) 65%, var(--border));
+    }
+    .node-card.branch-warn.active {
+      border-style: solid;
+      border-color: var(--warning);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 22%, transparent);
+      background: color-mix(in srgb, var(--warning) 7%, var(--card));
+    }
+    .tab-btn {
+      border-bottom: 2px solid transparent;
+      color: var(--muted-foreground);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--foreground);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .wa-bubble-in {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 4px 12px 12px 12px;
+    }
+    .wa-bubble-out {
+      background: color-mix(in srgb, var(--success) 13%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--success) 30%, var(--border));
+      border-radius: 12px 4px 12px 12px;
+    }
+    .pulse-dot {
+      animation: pulseAnim 1.5s infinite;
+    }
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .flow-connector {
+      stroke: var(--muted-foreground);
+      stroke-width: 1.8;
+      fill: none;
+      opacity: 0.55;
+    }
+    .flow-connector.active {
+      stroke: var(--primary);
+      stroke-width: 2.6;
+      opacity: 1;
+    }
+    .bar-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lane-header {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+    }
+    .scroll-thin::-webkit-scrollbar { height: 7px; width: 7px; }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="antialiased text-sm">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-[1520px] mx-auto px-5 pt-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="chip-primary text-xs font-semibold px-2.5 py-0.5 rounded-full">BLINK AI SYSTEM BLUEPRINT</span>
+            <span class="chip-success text-xs font-medium px-2.5 py-0.5 rounded-full">Official WhatsApp Cloud API</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Scale Target: ~10,000 Public Schools</span>
+          </div>
+          <h1 class="text-lg font-bold mt-1.5 text-[var(--foreground)]">
+            Visual Operational Flow — WhatsApp AI, LO Purchasing &amp; Anti-Ban Architecture
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--primary);"></span> AI + Official API
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--warning);"></span> Human-in-the-Loop (Staff)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--success);"></span> Shared School Record
+          </span>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex items-center gap-6 overflow-x-auto scroll-thin text-xs sm:text-sm" id="main-tabs">
+        <button class="tab-btn active py-2.5 whitespace-nowrap" data-tab="lo-flow">
+          1. End-to-End LO Flow (Steps 1–7)
+        </button>
+        <button class="tab-btn py-2.5 whitespace-nowrap" data-tab="concurrency">
+          2. 10,000-School Architecture &amp; Concurrency
+        </button>
+        <button class="tab-btn py-2.5 whitespace-nowrap" data-tab="broadcast">
+          3. Safe Broadcast &amp; Anti-Ban Guardrails
+        </button>
+        <button class="tab-btn py-2.5 whitespace-nowrap" data-tab="rollout">
+          4. Pilot-to-Scale Rollout Plan
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1520px] mx-auto px-5 py-5">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: END-TO-END LO PURCHASE FLOW (4 SWIMLANES + INSPECTOR)          -->
+    <!-- ===================================================================== -->
+    <section id="tab-lo-flow" class="tab-panel space-y-4">
+
+      <!-- Walkthrough Control Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Interactive Walkthrough:</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-prev-step" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]">
+              ← Prev
+            </button>
+            <button id="btn-next-step" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              Next Step →
+            </button>
+            <button id="btn-autoplay" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]">
+              ▶ Auto-Play
+            </button>
+          </div>
+          <span id="step-progress-badge" class="chip-primary text-xs font-semibold px-2.5 py-1 rounded-full">
+            Step 1 of 7 — Message Intake &amp; School ID
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Click any box or exception branch in the swimlanes below to inspect exact WhatsApp payloads, API rules &amp; DB state.</span>
+        </div>
+      </div>
+
+      <!-- Main Split: Swimlane Diagram (Left) + Detailed Inspector (Right) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+        <!-- LEFT: 4-SWIMLANE VISUAL FLOW -->
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--sidebar)] flex flex-wrap items-center justify-between gap-2">
+            <div class="font-semibold text-sm">4-Swimlane Process Map: School Library Book Purchase via LO (Pesanan Tempatan)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Horizontal flow = Step 1 → Step 7 · Vertical = Handoffs across Teacher, AI/API, Staff &amp; DB</div>
+          </div>
+
+          <div class="overflow-x-auto scroll-thin p-4">
+            <div class="min-w-[980px] space-y-3" id="swimlane-grid">
+
+              <!-- Step Column Headers -->
+              <div class="grid grid-cols-8 gap-2 text-center text-xs font-semibold">
+                <div class="text-left px-2 py-1.5 text-[var(--muted-foreground)] uppercase">Swimlane</div>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s1">1. Intake &amp; ID</button>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s2">2. Book Picks</button>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s3">3. Quotation</button>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s4">4. Follow-Up</button>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s5">5. LO Check</button>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s6">6. Fulfilment</button>
+                <button class="step-col-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" data-step="s7">7. Payment</button>
+              </div>
+
+              <!-- LANE 1: CIKGU / SEKOLAH -->
+              <div class="grid grid-cols-8 gap-2 items-stretch border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--content)]/40">
+                <div class="lane-header p-3 flex flex-col justify-center">
+                  <div class="text-xs font-bold text-[var(--foreground)]">LANE 1</div>
+                  <div class="font-semibold text-xs mt-0.5">Cikgu / Sekolah</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">WhatsApp 1-to-1 (via Group link or direct)</div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s1">
+                    <div class="font-semibold mb-1">Sends Inquiry</div>
+                    <div class="text-[var(--muted-foreground)]">"Bajet RM3,000, nak cadangan buku &amp; sebut harga LO."</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s2">
+                    <div class="font-semibold mb-1">Confirms Specs</div>
+                    <div class="text-[var(--muted-foreground)]">Shares pupil age, genres, pub year &amp; finalizes book list.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s3">
+                    <div class="font-semibold mb-1">Receives Quote</div>
+                    <div class="text-[var(--muted-foreground)]">Gets official PDF quotation on WhatsApp for school approval.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s4">
+                    <div class="font-semibold mb-1">Internal LO Proc.</div>
+                    <div class="text-[var(--muted-foreground)]">Gets Guru Besar / Pengetua &amp; Kerani sign-off for LO.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s5">
+                    <div class="font-semibold mb-1">Sends LO File</div>
+                    <div class="text-[var(--muted-foreground)]">Uploads PDF or photo of Pesanan Tempatan (LO) via WA.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s6">
+                    <div class="font-semibold mb-1">Tracks &amp; Receives</div>
+                    <div class="text-[var(--muted-foreground)]">Gets courier tracking update &amp; signs Delivery Order (DO).</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s7">
+                    <div class="font-semibold mb-1">Pays Invoice</div>
+                    <div class="text-[var(--muted-foreground)]">School finance pays via EFT / ePerolehan &amp; sends slip.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LANE 2: WHATSAPP CLOUD API + AI ENGINE -->
+              <div class="grid grid-cols-8 gap-2 items-stretch border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--content)]/40">
+                <div class="lane-header p-3 flex flex-col justify-center">
+                  <div class="text-xs font-bold" style="color: var(--primary);">LANE 2</div>
+                  <div class="font-semibold text-xs mt-0.5">Official API &amp; AI</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Webhook, Debounce, Catalog AI, OCR</div>
+                </div>
+                <div class="p-2 flex flex-col gap-1.5 justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s1">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">AUTO</span>
+                    <div class="font-semibold mt-1">Match Phone / Ask Kod Sekolah</div>
+                    <div class="text-[var(--muted-foreground)]">Links phone to KPM code.</div>
+                  </div>
+                  <div class="node-card branch-warn rounded-lg p-2 text-xs" data-node="ex_new_num">
+                    <div class="font-semibold" style="color: var(--warning);">↳ New Number?</div>
+                    <div class="text-[var(--muted-foreground)]">AI asks Name &amp; Kod Sekolah.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col gap-1.5 justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s2">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">AI RAG</span>
+                    <div class="font-semibold mt-1">Catalog &amp; Stock Match</div>
+                    <div class="text-[var(--muted-foreground)]">Filters by RM3k, age, live stock.</div>
+                  </div>
+                  <div class="node-card branch-warn rounded-lg p-2 text-xs" data-node="ex_special_price">
+                    <div class="font-semibold" style="color: var(--warning);">↳ Special Price?</div>
+                    <div class="text-[var(--muted-foreground)]">Escalate to Sales Staff.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s3">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">DRAFT + SEND</span>
+                    <div class="font-semibold mt-1">Generate Draft PDF Quote</div>
+                    <div class="text-[var(--muted-foreground)]">Sends PDF via WA after approval.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col gap-1.5 justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s4">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">SCHEDULER</span>
+                    <div class="font-semibold mt-1">Trigger Reminder &amp; Draft</div>
+                    <div class="text-[var(--muted-foreground)]">Drafts contextual follow-up.</div>
+                  </div>
+                  <div class="node-card branch-warn rounded-lg p-2 text-xs" data-node="ex_24h_window">
+                    <div class="font-semibold" style="color: var(--warning);">↳ &gt;24h Window?</div>
+                    <div class="text-[var(--muted-foreground)]">Use Utility Template.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col gap-1.5 justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s5">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">AI OCR</span>
+                    <div class="font-semibold mt-1">Extract &amp; Cross-Check LO</div>
+                    <div class="text-[var(--muted-foreground)]">Checks LO#, date, titles, RM total.</div>
+                  </div>
+                  <div class="node-card branch-warn rounded-lg p-2 text-xs" data-node="ex_lo_mismatch">
+                    <div class="font-semibold" style="color: var(--warning);">↳ Mismatch / Blur?</div>
+                    <div class="text-[var(--muted-foreground)]">Flag diff table for Staff.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s6">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">UTILITY WA</span>
+                    <div class="font-semibold mt-1">Push Delivery Updates</div>
+                    <div class="text-[var(--muted-foreground)]">Auto-notifies tracking &amp; DO.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s7">
+                    <span class="chip-primary text-xs px-1.5 py-0.5 rounded font-medium">AI EXTRACT</span>
+                    <div class="font-semibold mt-1">Match Payment Slip</div>
+                    <div class="text-[var(--muted-foreground)]">Reads EFT ref &amp; links to Invoice.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LANE 3: STAFF DASHBOARD (HUMAN-IN-THE-LOOP) -->
+              <div class="grid grid-cols-8 gap-2 items-stretch border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--content)]/40">
+                <div class="lane-header p-3 flex flex-col justify-center">
+                  <div class="text-xs font-bold" style="color: var(--warning);">LANE 3</div>
+                  <div class="font-semibold text-xs mt-0.5">BLINK Staff</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Sales, Admin, Store &amp; Finance</div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="rounded-lg p-2.5 text-xs border border-dashed border-[var(--border)] text-[var(--muted-foreground)]">
+                    No action needed unless duplicate school conflict.
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card branch-warn rounded-lg p-2.5 text-xs" data-node="ex_special_price">
+                    <span class="chip-warning text-xs px-1.5 py-0.5 rounded font-medium">IF ESCALATED</span>
+                    <div class="font-semibold mt-1">Sales Approves Custom Pricing</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s3">
+                    <span class="chip-warning text-xs px-1.5 py-0.5 rounded font-medium">MUST APPROVE</span>
+                    <div class="font-semibold mt-1">Verify Price, Qty &amp; Stock</div>
+                    <div class="text-[var(--muted-foreground)]">Clicks "Approve &amp; Send Quote".</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s4">
+                    <span class="chip-warning text-xs px-1.5 py-0.5 rounded font-medium">REVIEW &amp; SEND</span>
+                    <div class="font-semibold mt-1">Review Chat &amp; Send Follow-up</div>
+                    <div class="text-[var(--muted-foreground)]">Uses AI draft or reschedules.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s5">
+                    <span class="chip-warning text-xs px-1.5 py-0.5 rounded font-medium">MUST VERIFY</span>
+                    <div class="font-semibold mt-1">Confirm Valid LO Before Order</div>
+                    <div class="text-[var(--muted-foreground)]">Resolves any price/qty diff.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s6">
+                    <span class="chip-warning text-xs px-1.5 py-0.5 rounded font-medium">STORE TEAM</span>
+                    <div class="font-semibold mt-1">Pack, Ship &amp; Upload DO/Inv</div>
+                    <div class="text-[var(--muted-foreground)]">Enters tracking number.</div>
+                  </div>
+                </div>
+                <div class="p-2 flex flex-col justify-center">
+                  <div class="node-card rounded-lg p-2.5 text-xs" data-node="s7">
+                    <span class="chip-warning text-xs px-1.5 py-0.5 rounded font-medium">FINANCE TEAM</span>
+                    <div class="font-semibold mt-1">Reconcile Bank &amp; Close Order</div>
+                    <div class="text-[var(--muted-foreground)]">Marks Paid &amp; Closed.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LANE 4: CENTRALIZED RECORD & DASHBOARD STATE -->
+              <div class="grid grid-cols-8 gap-2 items-stretch border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--content)]/40">
+                <div class="lane-header p-3 flex flex-col justify-center">
+                  <div class="text-xs font-bold" style="color: var(--success);">LANE 4</div>
+                  <div class="font-semibold text-xs mt-0.5">School Record</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Unified Order &amp; Status Pipeline</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-primary">Pertanyaan Baharu</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-primary">Pemilihan Buku</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-chart2">Sebut Harga Dihantar</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-warning">Menunggu LO</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-warning">Semakan LO / Isu Dok</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-chart4">Diproses → Dihantar</div>
+                </div>
+                <div class="p-2 flex items-center">
+                  <div class="w-full rounded-lg p-2 text-xs text-center font-semibold chip-success">Bayaran Sah → Selesai</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Legend / Quick Jump for Exceptions -->
+          <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--sidebar)] flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold text-[var(--muted-foreground)] mr-1">Inspect Exception Branches:</span>
+            <button class="ex-jump-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)]" data-node="ex_new_num">New Teacher Number</button>
+            <button class="ex-jump-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)]" data-node="ex_special_price">Special Discount / Low Stock</button>
+            <button class="ex-jump-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)]" data-node="ex_24h_window">&gt;24h WhatsApp Window</button>
+            <button class="ex-jump-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)]" data-node="ex_lo_mismatch">LO Amount / Qty Mismatch</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: LIVE NODE INSPECTOR -->
+        <div class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden sticky top-[126px]">
+          <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--sidebar)] flex items-center justify-between gap-2">
+            <div class="font-semibold text-sm" id="ins-title">Step 1: Receive Message &amp; Identify School</div>
+            <span id="ins-badge" class="chip-primary text-xs font-semibold px-2 py-0.5 rounded-full">AI Auto</span>
+          </div>
+
+          <div class="p-4 space-y-4 max-h-[680px] overflow-y-auto scroll-thin">
+            <!-- Summary -->
+            <p id="ins-desc" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+
+            <!-- WhatsApp Simulation -->
+            <div class="space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">WhatsApp Conversation Preview</div>
+              <div id="ins-chat" class="space-y-2 bg-[var(--background)] p-3 rounded-lg border border-[var(--border)] text-xs"></div>
+            </div>
+
+            <!-- Responsibility Split -->
+            <div class="grid grid-cols-1 gap-2">
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs font-semibold mb-1" style="color: var(--primary);">Official API + AI Actions</div>
+                <ul id="ins-ai-list" class="list-disc pl-4 space-y-1 text-xs text-[var(--foreground)]"></ul>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs font-semibold mb-1" style="color: var(--warning);">Staff / Human-in-the-Loop Gate</div>
+                <ul id="ins-staff-list" class="list-disc pl-4 space-y-1 text-xs text-[var(--foreground)]"></ul>
+              </div>
+            </div>
+
+            <!-- WhatsApp Policy Rule -->
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--sidebar)]">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-1">WhatsApp Cloud API Rule</div>
+              <div id="ins-api-rule" class="text-xs text-[var(--foreground)]"></div>
+            </div>
+
+            <!-- Live Order Record Snapshot -->
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-1.5">School &amp; Order DB State</div>
+              <pre id="ins-db" class="text-xs font-mono p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] overflow-x-auto text-[var(--code-foreground)]"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: 10,000-SCHOOL ARCHITECTURE & CONCURRENCY SIMULATOR             -->
+    <!-- ===================================================================== -->
+    <section id="tab-concurrency" class="tab-panel hidden space-y-4">
+
+      <!-- Simulator Controls -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-base">High-Concurrency Architecture (10,000 Schools + Simultaneous Replies)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Shows how existing school groups bridge into Official 1-to-1 Cloud API, absorb traffic bursts without losing messages, prevent duplicate staff replies, and route tickets cleanly.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-2 bg-[var(--content)] px-3 py-1.5 rounded-lg border border-[var(--border)]">
+            Simultaneous Replies:
+            <input id="sim-replies" type="range" min="50" max="500" step="50" value="300" class="w-24 accent-[var(--primary)]" />
+            <span id="sim-replies-val" class="font-mono font-bold text-[var(--foreground)]">300</span>
+          </label>
+          <button id="btn-run-sim" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            ⚡ Simulate Burst Traffic
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Layer Visual Pipeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+
+        <!-- LAYER 1: CHANNELS -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="chip-primary text-xs font-bold px-2 py-0.5 rounded">LAYER 1 · ENTRY</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Hybrid Model</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-xs">10,000 Existing School Groups</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Kept on staff phones for casual rapport. Pinned <span class="font-mono text-[var(--foreground)]">wa.me</span> deep-link pre-fills <span class="font-mono">[KOD_SEKOLAH]</span> to launch 1-to-1 official chat.
+            </p>
+            <div class="text-xs chip-warning inline-block px-2 py-0.5 rounded">Not automated via API (Safe)</div>
+          </div>
+          <div class="text-center text-xs text-[var(--muted-foreground)] font-semibold">↓ Teacher clicks link or chats directly ↓</div>
+          <div class="p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--content)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-xs">Official BLINK 1-to-1 Number</span>
+              <span class="chip-success text-xs px-1.5 py-0.5 rounded">Cloud API</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Handles all quotations, LOs, tracking &amp; payments. Default throughput: <strong>80 msg/sec</strong> (upgradable to 1,000 mps).
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              Multiple teachers from the same school merge into 1 unified School Record via <span class="font-mono">kod_sekolah</span>.
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg border border-dashed border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Optional VIP Groups API:</strong> Only after OBA approval, for ≤7 human participants per group (invite-only).
+          </div>
+        </div>
+
+        <!-- LAYER 2: INGESTION & QUEUE -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="chip-chart2 text-xs font-bold px-2 py-0.5 rounded">LAYER 2 · INGESTION</span>
+            <span id="sim-ingest-stat" class="text-xs font-mono text-[var(--muted-foreground)]">Idle</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-xs">1. Webhook Endpoint (Instant 200 OK)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Never blocks on AI calls. Immediately pushes Meta payload to queue so zero messages drop during spikes.
+            </p>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden mt-2">
+              <div id="bar-webhook" class="bar-fill h-full rounded-full" style="width: 12%; background: var(--chart-2);"></div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-xs">2. Async Message Queue (Redis / SQS)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Buffers incoming replies + delivery status webhooks (provisioned at 3× outbound peak).
+            </p>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden mt-2">
+              <div id="bar-queue" class="bar-fill h-full rounded-full" style="width: 10%; background: var(--primary);"></div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-xs">3. 3–5s Debounce Aggregator</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Combines rapid multi-bubble messages (<em>"Salam"</em> + <em>"SK Taman..."</em> + <em>"Bajet 3000"</em>) into one clean prompt before AI runs.
+            </p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-xs">4. School Identity Resolver</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Looks up <span class="font-mono">phone → teacher → kod_sekolah</span> and attaches past orders, active quotes &amp; LO status.
+            </p>
+          </div>
+        </div>
+
+        <!-- LAYER 3: AI INTENT ROUTER -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="chip-primary text-xs font-bold px-2 py-0.5 rounded">LAYER 3 · AI ROUTER</span>
+            <span id="sim-ai-stat" class="text-xs font-mono text-[var(--muted-foreground)]">70% Auto</span>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--success)]/40 bg-[var(--content)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-xs">AI Auto-Resolve (~65–75%)</span>
+              <span id="sim-auto-count" class="chip-success text-xs font-mono px-2 py-0.5 rounded">0 msgs</span>
+            </div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-0.5">
+              <li>Book recommendations (budget/age/stock)</li>
+              <li>Order &amp; tracking status queries</li>
+              <li>Standard LO process FAQ</li>
+              <li>New teacher onboarding (ask Kod Sekolah)</li>
+            </ul>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden mt-1">
+              <div id="bar-ai" class="bar-fill h-full rounded-full" style="width: 15%; background: var(--success);"></div>
+            </div>
+          </div>
+
+          <div class="text-center text-xs font-semibold" style="color: var(--warning);">↓ Escalation Triggers (~25–35%) ↓</div>
+
+          <div class="p-3 rounded-lg border border-[var(--warning)]/50 bg-[var(--content)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-xs">Structured Handoff Engine</span>
+              <span id="sim-human-count" class="chip-warning text-xs font-mono px-2 py-0.5 rounded">0 tickets</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Auto-generates a handoff card containing: <strong>School Info + Chat Summary + Attached Quote/LO + AI Draft Reply</strong>, then routes by department tag.
+            </p>
+          </div>
+        </div>
+
+        <!-- LAYER 4: SHARED INBOX & COLLISION LOCK -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="chip-warning text-xs font-bold px-2 py-0.5 rounded">LAYER 4 · STAFF QUEUES</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">0 Collisions</span>
+          </div>
+
+          <!-- Routed Queues -->
+          <div class="space-y-2">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Sales / Quotation Queue</span>
+                <span id="q-sales" class="font-mono chip-primary px-1.5 py-0.5 rounded">0</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Quote approvals, special discounts, bulk stock.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">LO Verification Queue</span>
+                <span id="q-lo" class="font-mono chip-warning px-1.5 py-0.5 rounded">0</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">LO OCR mismatches, blurry docs, final LO sign-off.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Finance / Payment Queue</span>
+                <span id="q-fin" class="font-mono chip-chart4 px-1.5 py-0.5 rounded">0</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">EFT slips, invoice reconciliation, overdue follow-ups.</div>
+            </div>
+          </div>
+
+          <!-- Collision Prevention & SLA -->
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--border)] space-y-2 text-xs">
+            <div class="font-semibold">Anti-Collision &amp; SLA Controls</div>
+            <div class="flex items-start gap-2">
+              <span class="chip-error px-1.5 py-0.5 rounded font-semibold shrink-0">LOCK</span>
+              <span class="text-[var(--muted-foreground)]">1 Assigned Agent per ticket. Reply box locks for other staff (<em>"Handled by Aina"</em>) unless explicitly Reassigned.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="chip-warning px-1.5 py-0.5 rounded font-semibold shrink-0">SLA</span>
+              <span class="text-[var(--muted-foreground)]">Green &lt;2h · Yellow &gt;2h · Red &gt;20h (warns before free 24h WhatsApp window expires!).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Data Model (Single Source of Truth) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="font-semibold text-sm mb-3">Unified School Record Data Model (How Any Staff Immediately Sees Full Context)</div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold" style="color: var(--primary);">1. SCHOOL (Master Key)</div>
+            <div class="font-mono text-[var(--muted-foreground)] mt-1.5 space-y-0.5">
+              <div>• kod_sekolah (PK, e.g. BBA8201)</div>
+              <div>• nama_sekolah, negeri, jenis</div>
+              <div>• assigned_account_pic</div>
+              <div>• last_interaction_at</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold" style="color: var(--chart-2);">2. CONTACTS (Teachers)</div>
+            <div class="font-mono text-[var(--muted-foreground)] mt-1.5 space-y-0.5">
+              <div>• wa_phone (E.164) → kod_sekolah</div>
+              <div>• name, role (GPM / PK / Kerani)</div>
+              <div>• opt_in_source, opt_in_ts</div>
+              <div>• marketing_opt_out (bool)</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold" style="color: var(--warning);">3. LO_ORDERS (Pipeline)</div>
+            <div class="font-mono text-[var(--muted-foreground)] mt-1.5 space-y-0.5">
+              <div>• order_id, status (Step 1–7)</div>
+              <div>• quote_pdf, lo_file, invoice, do</div>
+              <div>• lo_ocr_diff_flags[]</div>
+              <div>• next_followup_date, tracking_no</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold" style="color: var(--success);">4. THREADS &amp; TICKETS</div>
+            <div class="font-mono text-[var(--muted-foreground)] mt-1.5 space-y-0.5">
+              <div>• messages[] (full WA history)</div>
+              <div>• locked_by_staff_id</div>
+              <div>• handoff_summary, ai_draft</div>
+              <div>• wa_24h_window_expires_at</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: SAFE BROADCAST & ANTI-BAN GUARDRAILS                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-broadcast" class="tab-panel hidden space-y-4">
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <h2 class="font-bold text-base">Safe Broadcast Engine &amp; Automated Anti-Ban Circuit Breakers</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          Every campaign passes through 4 compliance gates before sending, paces delivery in waves to match Meta's Portfolio Pacing &amp; staff capacity, and auto-pauses immediately if health signals degrade.
+        </p>
+
+        <!-- 5-Stage Broadcast Flow -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mt-4">
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="chip-primary text-xs font-bold px-2 py-0.5 rounded inline-block">GATE 1 · OPT-IN</div>
+            <div class="font-semibold text-xs">Filter Consented Audience</div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-1">
+              <li><span class="font-mono">opt_in = true</span> (logged source &amp; date)</li>
+              <li><span class="font-mono">marketing_opt_out = false</span></li>
+              <li>Segment by State, SK/SMK, PCG cycle</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="chip-chart2 text-xs font-bold px-2 py-0.5 rounded inline-block">GATE 2 · TEMPLATE</div>
+            <div class="font-semibold text-xs">Strict Category Compliance</div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-1">
+              <li>Promos/Catalogs = <strong>Marketing</strong></li>
+              <li>Active LO updates = <strong>Utility</strong></li>
+              <li>Include <em>"Berhenti terima hebahan"</em> Quick Reply button</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="chip-warning text-xs font-bold px-2 py-0.5 rounded inline-block">GATE 3 · PACING</div>
+            <div class="font-semibold text-xs">Wave Throttling</div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-1">
+              <li>Check Portfolio Tier (250 → 2k → 10k → 100k)</li>
+              <li>Send <strong>200–300 schools / wave</strong> (1–2h gap)</li>
+              <li>Warm-up with most active schools first</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="chip-error text-xs font-bold px-2 py-0.5 rounded inline-block">GATE 4 · MONITOR</div>
+            <div class="font-semibold text-xs">Real-Time Webhook Guard</div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-1">
+              <li>Watch Quality Rating webhook</li>
+              <li>Catch <span class="font-mono">131049</span> (per-user cap: wait ≥24h)</li>
+              <li>Catch <span class="font-mono">135000</span> (Meta pacing drop)</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="chip-success text-xs font-bold px-2 py-0.5 rounded inline-block">LOOP · OPT-OUT</div>
+            <div class="font-semibold text-xs">Zero-Friction Unsubscribe</div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-1">
+              <li>Detects button tap or <span class="font-mono">STOP / BERHENTI</span></li>
+              <li>Blocks all future Marketing immediately</li>
+              <li>Keeps active LO Utility updates working</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CIRCUIT BREAKER SIMULATOR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="font-semibold text-sm">Interactive Anti-Ban Circuit Breaker Simulator</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Adjust live campaign signals to see exactly when the system auto-pauses to protect BLINK's number.</div>
+            </div>
+            <button id="btn-reset-cb" class="px-2.5 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Reset Healthy</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="flex justify-between font-semibold">
+                <span>Meta Quality Rating</span>
+                <span id="cb-qual-label" style="color: var(--success);">GREEN (High)</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button class="cb-qual-btn flex-1 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-medium" data-q="GREEN">🟢 Green</button>
+                <button class="cb-qual-btn flex-1 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-medium" data-q="YELLOW">🟡 Yellow</button>
+                <button class="cb-qual-btn flex-1 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-medium" data-q="RED">🔴 Red</button>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="flex justify-between font-semibold">
+                <span>Wave Opt-Out / Block Rate</span>
+                <span id="cb-optout-val" class="font-mono">0.6%</span>
+              </div>
+              <input id="cb-optout" type="range" min="0" max="6" step="0.2" value="0.6" class="w-full accent-[var(--primary)]" />
+              <div class="text-[var(--muted-foreground)]">Auto-pause threshold: <strong>&gt; 2.0%</strong></div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="flex justify-between font-semibold">
+                <span>Staff Unresolved Queue</span>
+                <span id="cb-backlog-val" class="font-mono">18 tickets</span>
+              </div>
+              <input id="cb-backlog" type="range" min="0" max="100" step="5" value="18" class="w-full accent-[var(--primary)]" />
+              <div class="text-[var(--muted-foreground)]">Pause next wave threshold: <strong>&gt; 50 tickets</strong></div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="flex justify-between font-semibold">
+                <span>Meta Error Codes</span>
+                <span id="cb-err-label" class="font-mono">None</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button class="cb-err-btn flex-1 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-mono" data-err="NONE">OK</button>
+                <button class="cb-err-btn flex-1 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-mono" data-err="131049">131049</button>
+                <button class="cb-err-btn flex-1 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-mono" data-err="135000">135000</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Live Campaign Controller Decision</div>
+            <div id="cb-status-box" class="mt-2.5 p-4 rounded-xl border border-[var(--success)]/40 bg-[var(--content)] space-y-2">
+              <div class="flex items-center gap-2">
+                <span id="cb-dot" class="w-3 h-3 rounded-full pulse-dot" style="background: var(--success);"></span>
+                <span id="cb-headline" class="font-bold text-sm" style="color: var(--success);">RUNNING — Wave 2 of 10 Active</span>
+              </div>
+              <p id="cb-reason" class="text-xs text-[var(--foreground)] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--border)] space-y-1.5 text-xs">
+            <div class="font-semibold">Automated System Actions Triggered:</div>
+            <ul id="cb-actions" class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: PILOT-TO-SCALE ROLLOUT ROADMAP                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-rollout" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <h2 class="font-bold text-base">Phased Rollout Roadmap: Pilot LO Flow First → Scale to 10,000 Schools</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          Validate compliance, AI accuracy, and staff workflows with low risk before scaling broadcast tiers. Click any phase to inspect its graduation criteria.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4" id="rollout-cards">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+
+      <div id="rollout-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('#main-tabs .tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    // =========================================================================
+    // TAB 1: DETAILED LO FLOW DATA
+    // =========================================================================
+    const stepOrder = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
+    const flowNodes = {
+      s1: {
+        stepNum: 1,
+        title: 'Step 1: Receive Message & Identify School',
+        badge: 'AI Auto',
+        badgeClass: 'chip-primary',
+        desc: 'Teacher messages BLINK official WhatsApp (directly or by tapping the pinned wa.me link inside their existing school group). The system resolves the phone number against the School Master DB (keyed by Kod Sekolah KPM) and opens or attaches the conversation to that school’s single shared record.',
+        chat: [
+          { from: 'in', sender: 'Cikgu Aminah (012-345xxxx)', text: 'Salam, sekolah kami ada bajet RM3,000 untuk buku pusat sumber. Boleh cadangkan buku dan bagi sebut harga? Kami nak beli guna LO.' },
+          { from: 'out', sender: 'BLINK AI (Official)', text: 'Waalaikumussalam Cikgu Aminah! Rekod kami tunjuk cikgu dari SK Taman Melati (WBA0042). Betul ya? Untuk bajet RM3,000, boleh kongsi tahap murid (Tahap 1 / Tahap 2) dan kategori buku yang diutamakan?' }
+        ],
+        ai: [
+          'Receives webhook → queues message → debounces rapid bubbles (3–5s).',
+          'Matches sender phone to existing Teacher Contact → Kod Sekolah KPM.',
+          'Logs conversation under unified School Record (even if multiple teachers chat).'
+        ],
+        staff: [
+          'Zero manual effort for known numbers.',
+          'Only notified if two schools share a conflicting teacher record.'
+        ],
+        apiRule: 'Inbound user message opens a FREE 24-hour Customer Service Window. Free-form AI replies, interactive buttons, and list menus are allowed with zero per-message fee.',
+        db: `{
+  "kod_sekolah": "WBA0042",
+  "school_name": "SK Taman Melati",
+  "teacher": "Cikgu Aminah (GPM)",
+  "order_id": "LO-2026-0842",
+  "status": "PERTANYAAN_BAHARU",
+  "wa_24h_window": "OPEN (23h 59m left)",
+  "assigned_staff": null
+}`
+      },
+      s2: {
+        stepNum: 2,
+        title: 'Step 2: AI-Assisted Book Recommendation',
+        badge: 'AI RAG + Live Stock',
+        badgeClass: 'chip-primary',
+        desc: 'AI confirms key criteria (RM3,000 budget, pupil age/level, book categories, publication year), then queries BLINK’s live catalog & inventory database to propose an accurate, in-stock book bundle that fits cleanly within RM3,000.',
+        chat: [
+          { from: 'in', sender: 'Cikgu Aminah', text: 'Tahap 2 (Tahun 4-6), nak novel remaja, komik pendidikan & buku fakta terbitan 2024–2026.' },
+          { from: 'out', sender: 'BLINK AI (Official)', text: 'Baik cikgu! Ini cadangan pakej 142 naskhah (Jumlah RM2,986.00 — semua stok sedia ada):\n• 50x Siri Novel Remaja BLINK (2025/26)\n• 52x Komik Pendidikan STEM\n• 40x Buku Fakta & Ensiklopedia\n\nNak terus saya sediakan draf sebut harga atau nak tukar mana-mana judul?' }
+        ],
+        ai: [
+          'Extracts structured constraints: budget=RM3,000, level=Tahap 2, pub_year>=2024.',
+          'Queries real-time BLINK catalog API/DB to exclude out-of-stock titles.',
+          'Calculates exact unit price × qty total so quote never exceeds RM3,000.'
+        ],
+        staff: [
+          'No action needed for standard catalog & standard pricing.',
+          'Auto-escalated to Sales Staff if teacher requests special discounts or low-stock titles.'
+        ],
+        apiRule: 'Still inside the active 24h window. Can send Interactive List Messages or PDF catalog snippet directly via Cloud API.',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "PEMILIHAN_BUKU",
+  "budget_rm": 3000.00,
+  "draft_items_count": 142,
+  "draft_total_rm": 2986.00,
+  "stock_verified_at": "2026-11-30T14:55:00+08:00"
+}`
+      },
+      s3: {
+        stepNum: 3,
+        title: 'Step 3: Draft & Approve Quotation (Sebut Harga)',
+        badge: 'Staff Approval Gate',
+        badgeClass: 'chip-warning',
+        desc: 'Once the teacher confirms the title list, the system auto-generates a draft Quotation in the dashboard. A mandatory Human-in-the-Loop gate requires Sales/Admin staff to review pricing, stock reservation, and school details before clicking "Approve & Send" to deliver the official PDF to WhatsApp.',
+        chat: [
+          { from: 'in', sender: 'Cikgu Aminah', text: 'Setuju dengan senarai tu! Boleh keluarkan sebut harga rasmi untuk saya hantar ke kerani.' },
+          { from: 'out', sender: 'BLINK (Approved by Staf Aina)', text: '📄 [Sebut_Harga_QT-2026-1190_WBA0042.pdf]\nBerikut sebut harga rasmi bernilai RM2,986.00 untuk SK Taman Melati. Apabila LO sudah siap, cikgu boleh terus hantar gambar/PDF LO di sini ya.' }
+        ],
+        ai: [
+          'Auto-populates Quotation record (QT-2026-1190) with school address, Kod Sekolah & line items.',
+          'Creates high-priority approval task in Sales/Quotation Queue.',
+          'Once staff approves, generates signed PDF and dispatches via Cloud API media message.'
+        ],
+        staff: [
+          'MANDATORY GATE: Verifies pricing, any school discount, item quantities & warehouse stock.',
+          'Clicks "Approve & Send Quotation" — ticket locks to prevent duplicate approval.'
+        ],
+        apiRule: 'PDF sent as Cloud API document message. If approval takes >24h from teacher’s last message, system automatically wraps delivery inside an approved Utility Template ("sebut_harga_siap").',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "SEBUT_HARGA_DIHANTAR",
+  "quotation_no": "QT-2026-1190",
+  "approved_by": "staff_aina",
+  "documents": ["QT-2026-1190.pdf"],
+  "next_followup_date": "2026-12-07"
+}`
+      },
+      s4: {
+        stepNum: 4,
+        title: 'Step 4: Automated Follow-Up While Waiting for LO',
+        badge: 'Co-Pilot + Utility Template',
+        badgeClass: 'chip-warning',
+        desc: 'Order status automatically becomes "Menunggu LO". If no LO arrives by the scheduled follow-up date (e.g., Day 3 / Day 7 / Day 14), the dashboard flags the school for the assigned staff member with a ready-to-send AI draft informed by past chat context.',
+        chat: [
+          { from: 'out', sender: 'BLINK (Utility Template · Approved by Staf Aina)', text: 'Assalamualaikum Cikgu Aminah, sekadar susulan mesra untuk Sebut Harga QT-2026-1190 (SK Taman Melati, RM2,986.00). Adakah LO sudah dalam proses, atau ada apa-apa pindaan yang diperlukan?' },
+          { from: 'in', sender: 'Cikgu Aminah', text: 'Waalaikumussalam, Guru Besar baru tandatangan hari ni. Petang nanti saya hantar gambar LO.' }
+        ],
+        ai: [
+          'Tracks aging timer on all "Menunggu LO" orders and surfaces overdue schools on Dashboard.',
+          'Reads last chat context to draft a polite, specific follow-up (avoids nagging if teacher already gave a date).',
+          'Re-schedules next reminder automatically if teacher replies with a new expected date.'
+        ],
+        staff: [
+          'Reviews conversation history & AI draft on the dashboard.',
+          'Clicks "Send Follow-Up" or postpones follow-up date if already discussed in school group.'
+        ],
+        apiRule: 'CRITICAL: Because follow-up occurs >24h after last inbound message, it MUST use a Meta-approved Utility Template (NOT free-form text, and never promotional copy). When teacher replies, a fresh 24h free window opens.',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "MENUNGGU_LO",
+  "days_waiting": 7,
+  "followup_count": 1,
+  "template_used": "util_lo_followup_v1",
+  "assigned_staff": "staff_aina"
+}`
+      },
+      s5: {
+        stepNum: 5,
+        title: 'Step 5: Receive & Verify LO (AI OCR + Staff Gate)',
+        badge: 'AI OCR + Mandatory Staff Gate',
+        badgeClass: 'chip-warning',
+        desc: 'Teacher sends a PDF or phone photo of the Pesanan Tempatan (LO) via WhatsApp. AI Vision/OCR extracts LO Number, Date, School Name, Line Items, Quantities, and Total Amount, then cross-checks line-by-line against Quotation QT-2026-1190.',
+        chat: [
+          { from: 'in', sender: 'Cikgu Aminah', text: '📎 [LO_SKTamanMelati_88412.pdf]\nIni LO rasmi kami ya.' },
+          { from: 'out', sender: 'BLINK AI (Official)', text: 'Terima kasih Cikgu Aminah! LO No. LO/2026/88412 telah diterima. Pasukan kami sedang membuat pengesahan ringkas dan akan maklumkan sebaik pesanan dibuka ke stor.' }
+        ],
+        ai: [
+          'Downloads media securely via WhatsApp Cloud API media endpoint & attaches to Order Record.',
+          'Runs OCR/Vision extraction: LO#, Date, School Name, Titles, Qty, Total (RM2,986.00).',
+          'Auto-reconciles LO vs Quotation QT-2026-1190 and highlights exact matches or discrepancies.'
+        ],
+        staff: [
+          'MANDATORY GATE: Admin verifies extracted LO summary (and checks red-flagged mismatches if any) before confirming.',
+          'Clicks "Confirm LO & Open Store Order" — guarantees zero wrong shipments.'
+        ],
+        apiRule: 'Cloud API delivers media ID via webhook; backend fetches binary using Bearer token and archives it permanently to BLINK cloud storage (Meta media URLs expire).',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "SEMAKAN_LO",
+  "lo_number": "LO/2026/88412",
+  "ocr_match_score": "100% MATCH",
+  "discrepancies": [],
+  "documents": ["QT-2026-1190.pdf", "LO_88412.pdf"]
+}`
+      },
+      s6: {
+        stepNum: 6,
+        title: 'Step 6: Warehouse Fulfilment & Delivery Updates',
+        badge: 'Store Team + Auto Notify',
+        badgeClass: 'chip-chart4',
+        desc: 'Confirming the LO opens a Packing & Dispatch order for the Store team. All documents (Quotation, LO, Invoice, Delivery Order) remain linked under the same Order ID. When Store enters the courier tracking number, WhatsApp automatically notifies the teacher.',
+        chat: [
+          { from: 'out', sender: 'BLINK (Utility Template · Auto)', text: '📦 Pesanan LO/2026/88412 (SK Taman Melati) telah dihantar!\nKurier: PosLaju / Lorry BLINK\nNo. Penjejakan: MY992817263\nInvois: INV-2026-4410\n\nSila maklumkan di sini jika buku telah diterima dengan baik.' },
+          { from: 'in', sender: 'Cikgu Aminah', text: 'Alhamdulillah dah terima 4 kotak hari ini, semua cukup. Terima kasih!' }
+        ],
+        ai: [
+          'Auto-creates Store fulfilment ticket with exact SKU pick-list upon LO approval.',
+          'Triggers approved Utility Template to teacher when Store updates status to "Dihantar".',
+          'Answers any teacher "mana buku kami?" queries instantly by reading live tracking status.'
+        ],
+        staff: [
+          'Store team packs books, issues Invoice & Delivery Order (DO), and uploads tracking/signed DO.',
+          'No manual WhatsApp typing needed — system sends standardized delivery notice.'
+        ],
+        apiRule: 'Uses Meta-approved Utility Template ("makluman_penghantaran") so delivery alerts deliver reliably even days after LO submission.',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "DIHANTAR",
+  "invoice_no": "INV-2026-4410",
+  "tracking_no": "MY992817263",
+  "documents": ["QT-2026-1190.pdf", "LO_88412.pdf", "INV-4410.pdf", "DO-4410.pdf"]
+}`
+      },
+      s7: {
+        stepNum: 7,
+        title: 'Step 7: Payment Verification & Order Closure',
+        badge: 'Finance Gate → Closed',
+        badgeClass: 'chip-success',
+        desc: 'After delivery, the order enters "Menunggu Bayaran" with an aging tracker (e.g., 14/30 days). When school finance sends an EFT slip or payment advice via WhatsApp, AI extracts reference details and queues it for BLINK Finance to verify against bank statements and close the order.',
+        chat: [
+          { from: 'in', sender: 'Kerani Kewangan SK Taman Melati', text: '📎 [EFT_Slip_RM2986.pdf]\nBayaran untuk INV-2026-4410 (LO/2026/88412) telah dibuat hari ini.' },
+          { from: 'out', sender: 'BLINK (Finance Confirmed)', text: 'Terima kasih! Bayaran RM2,986.00 bagi Invois INV-2026-4410 telah disahkan dan pesanan ditutup. Resit rasmi dilampirkan: 📄 [Resit_R-2026-4410.pdf]' }
+        ],
+        ai: [
+          'Monitors unpaid invoice aging and reminds Finance/Account PIC when overdue.',
+          'Extracts EFT reference number, date, and RM amount from uploaded payment slip.',
+          'Automatically matches slip to INV-2026-4410 under the exact same School Record (even if sent by a different phone — e.g. Kerani Kewangan!).'
+        ],
+        staff: [
+          'MANDATORY GATE: Finance reconciles bank statement / accounting ledger.',
+          'Clicks "Confirm Payment & Close Order" → official receipt auto-sent and order archived.'
+        ],
+        apiRule: 'Payment receipt reply inside 24h is free; if Finance confirms >24h later, sends via Utility Template ("pengesahan_bayaran").',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "SELESAI",
+  "payment_ref": "EFT26121800942",
+  "paid_amount_rm": 2986.00,
+  "verified_by": "finance_hafiz",
+  "closed_at": "2026-12-18T11:20:00+08:00"
+}`
+      },
+      ex_new_num: {
+        stepNum: 1,
+        title: 'Exception Branch: New / Unrecognized Teacher Number',
+        badge: 'AI Onboarding',
+        badgeClass: 'chip-warning',
+        desc: 'When a teacher messages from a number not yet in BLINK’s database, AI politely captures their Name, Role, and Kod Sekolah KPM (or School Name + State) before proceeding — ensuring every single order maps to the right school.',
+        chat: [
+          { from: 'in', sender: 'Unknown Number (019-887xxxx)', text: 'Salam nak tanya sebut harga buku pusat sumber guna LO.' },
+          { from: 'out', sender: 'BLINK AI', text: 'Waalaikumussalam cikgu! Nombor ini baharu dalam rekod kami. Boleh kongsikan:\n1. Nama cikgu\n2. Nama sekolah & Kod Sekolah (cth: BBA8201)\nsupaya rekod sebut harga masuk ke fail sekolah yang betul?' }
+        ],
+        ai: [
+          'Fuzzy-matches school name or exact Kod Sekolah against the 10,000-school KPM master table.',
+          'Creates new Contact linked to the school and records opt-in timestamp.',
+          'Immediately resumes Step 2 (Book Recommendation) with zero delay.'
+        ],
+        staff: [
+          'Only alerted if AI cannot uniquely match the school name.'
+        ],
+        apiRule: 'Standard 24h free customer service window applies.',
+        db: `{
+  "event": "NEW_CONTACT_LINKED",
+  "phone": "+6019887xxxx",
+  "matched_kod_sekolah": "BBA8201",
+  "confidence": 0.98
+}`
+      },
+      ex_special_price: {
+        stepNum: 2,
+        title: 'Exception Branch: Special Pricing / Low Stock Escalation',
+        badge: 'Immediate Handoff',
+        badgeClass: 'chip-warning',
+        desc: 'Whenever a teacher requests a custom discount, non-standard package, or titles with low warehouse stock, AI stops promising prices and immediately routes the ticket to Sales Staff with full context.',
+        chat: [
+          { from: 'in', sender: 'Cikgu Aminah', text: 'Kalau kami beli RM15,000 boleh bagi diskaun tambahan 20% dan rak buku percuma?' },
+          { from: 'out', sender: 'BLINK AI', text: 'Untuk pembelian besar RM15,000 dan permintaan diskaun khas ini, saya terus sambungkan kepada pegawai jualan kami supaya cikgu dapat tawaran terbaik. Mohon tunggu sebentar ya.' }
+        ],
+        ai: [
+          'Detects commercial exception intent (custom discount / freebies / bulk > threshold).',
+          'Suppresses autonomous quote drafting and pauses auto-replies on this thread.',
+          'Creates Sales Ticket with school history, requested items & stock snapshot.'
+        ],
+        staff: [
+          'Sales Staff takes ownership (ticket locks to them), negotiates directly in Shared Inbox, and approves final pricing.'
+        ],
+        apiRule: 'Agent replies through the same official Cloud API number; teacher experiences seamless 1-to-1 continuity.',
+        db: `{
+  "ticket_status": "PERLU_TINDAKAN_STAF",
+  "escalation_reason": "SPECIAL_DISCOUNT_REQUEST",
+  "routed_queue": "SALES_TEAM",
+  "ai_autopilot": "PAUSED"
+}`
+      },
+      ex_24h_window: {
+        stepNum: 4,
+        title: 'Exception Branch: >24-Hour WhatsApp Window Expired',
+        badge: 'Meta Policy Guard',
+        badgeClass: 'chip-warning',
+        desc: 'WhatsApp Cloud API blocks free-form messages if more than 24 hours have passed since the teacher’s last message. The system enforces this automatically in the UI so staff never hit API errors.',
+        chat: [
+          { from: 'out', sender: 'System Guard (Dashboard)', text: '⏱️ Tetingkap 24 jam telah tamat. Kotak teks bebas dikunci — sila pilih Templat Utility "Susulan LO" untuk menghantar mesej.' }
+        ],
+        ai: [
+          'Tracks exact `wa_24h_window_expires_at` timestamp per teacher phone.',
+          'Auto-selects the matching Meta-approved Utility Template and fills dynamic variables ({{1}}=Teacher, {{2}}=Quote#, {{3}}=School).'
+        ],
+        staff: [
+          'Previews filled Utility Template and clicks Send. Once teacher replies, free-form chat re-opens for 24h.'
+        ],
+        apiRule: 'Prevents Meta error 131047 (Re-engagement message outside 24h window). Utility templates avoid Marketing frequency caps.',
+        db: `{
+  "wa_24h_window": "EXPIRED",
+  "allowed_send_mode": "UTILITY_TEMPLATE_ONLY",
+  "template_name": "util_lo_followup_v1"
+}`
+      },
+      ex_lo_mismatch: {
+        stepNum: 5,
+        title: 'Exception Branch: LO Document Mismatch / Blurry Photo',
+        badge: 'Order Blocked · Staff Review',
+        badgeClass: 'chip-error',
+        desc: 'If AI OCR detects that the LO total, book titles, or quantities differ from the approved Quotation — or the photo is cropped/blurry — the system blocks warehouse fulfilment and alerts Admin Staff with a side-by-side comparison.',
+        chat: [
+          { from: 'in', sender: 'Cikgu Aminah', text: '📎 [LO_Photo.jpg] (LO total tertulis RM2,850.00, kurang RM136 daripada sebut harga RM2,986.00)' },
+          { from: 'out', sender: 'BLINK AI → Internal Staff Draft', text: '[DRAF UNTUK STAF SEMAK]: "Salam Cikgu Aminah, kami dah terima LO/2026/88412. Semakan mendapati jumlah LO ialah RM2,850.00 berbanding sebut harga RM2,986.00 (beza RM136). Nak kami laraskan 6 judul supaya tepat RM2,850.00?"' }
+        ],
+        ai: [
+          'Flags exact field-level mismatch: Quote RM2,986.00 vs LO RM2,850.00 (-RM136.00).',
+          'Hard-blocks automatic Store order creation.',
+          'Prepares ready-to-edit clarification draft for Admin Staff.'
+        ],
+        staff: [
+          'Admin reviews original LO image side-by-side with Quotation.',
+          'Approves/edits draft reply to teacher to confirm revised title list or amended LO before proceeding.'
+        ],
+        apiRule: 'All clarification messages stay logged in the same LO Order audit trail.',
+        db: `{
+  "order_id": "LO-2026-0842",
+  "status": "ISU_DOKUMEN_LO",
+  "store_order_blocked": true,
+  "diff": {
+    "quote_total": 2986.00,
+    "lo_total": 2850.00,
+    "variance": -136.00
+  }
+}`
+      }
+    };
+
+    let currentNodeKey = 's1';
+    let autoPlayTimer = null;
+
+    function selectNode(key) {
+      const data = flowNodes[key];
+      if (!data) return;
+      currentNodeKey = key;
+
+      // Highlight matching cards & column headers
+      document.querySelectorAll('[data-node]').forEach(el => {
+        el.classList.toggle('active', el.dataset.node === key);
+      });
+      document.querySelectorAll('.step-col-btn').forEach(btn => {
+        const active = btn.dataset.step === key;
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        btn.style.color = active ? 'var(--primary)' : 'var(--foreground)';
+        btn.style.background = active ? 'color-mix(in srgb, var(--primary) 12%, var(--card))' : 'var(--content)';
+      });
+
+      // Update top badge
+      const isMain = stepOrder.includes(key);
+      document.getElementById('step-progress-badge').textContent = isMain
+        ? `Step ${data.stepNum} of 7 — ${data.title.replace(/^Step \d+:\s*/, '')}`
+        : `Exception Branch (Step ${data.stepNum}) — ${data.title.replace(/^Exception Branch:\s*/, '')}`;
+
+      // Update Inspector
+      document.getElementById('ins-title').textContent = data.title;
+      const badge = document.getElementById('ins-badge');
+      badge.textContent = data.badge;
+      badge.className = `${data.badgeClass} text-xs font-semibold px-2 py-0.5 rounded-full`;
+      document.getElementById('ins-desc').textContent = data.desc;
+
+      // Chat Preview
+      const chatBox = document.getElementById('ins-chat');
+      chatBox.innerHTML = data.chat.map(m => `
+        <div class="${m.from === 'in' ? 'wa-bubble-in mr-4' : 'wa-bubble-out ml-4'} p-2.5">
+          <div class="text-xs font-semibold mb-0.5 ${m.from === 'in' ? 'text-[var(--muted-foreground)]' : ''}" style="${m.from === 'out' ? 'color: var(--success);' : ''}">${m.sender}</div>
+          <div class="whitespace-pre-line leading-relaxed">${m.text}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('ins-ai-list').innerHTML = data.ai.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('ins-staff-list').innerHTML = data.staff.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('ins-api-rule').textContent = data.apiRule;
+      document.getElementById('ins-db').textContent = data.db;
+    }
+
+    document.querySelectorAll('[data-node]').forEach(el => {
+      el.addEventListener('click', () => { stopAutoPlay(); selectNode(el.dataset.node); });
+    });
+    document.querySelectorAll('.step-col-btn').forEach(btn => {
+      btn.addEventListener('click', () => { stopAutoPlay(); selectNode(btn.dataset.step); });
+    });
+    document.querySelectorAll('.ex-jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => { stopAutoPlay(); selectNode(btn.dataset.node); });
+    });
+
+    document.getElementById('btn-prev-step').addEventListener('click', () => {
+      stopAutoPlay();
+      const idx = stepOrder.indexOf(currentNodeKey);
+      const prev = idx > 0 ? stepOrder[idx - 1] : stepOrder[0];
+      selectNode(prev);
+    });
+    document.getElementById('btn-next-step').addEventListener('click', () => {
+      stopAutoPlay();
+      const idx = stepOrder.indexOf(currentNodeKey);
+      const next = idx >= 0 && idx < stepOrder.length - 1 ? stepOrder[idx + 1] : stepOrder[0];
+      selectNode(next);
+    });
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        document.getElementById('btn-autoplay').textContent = '▶ Auto-Play';
+      }
+    }
+    document.getElementById('btn-autoplay').addEventListener('click', () => {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        document.getElementById('btn-autoplay').textContent = '⏸ Pause';
+        let idx = stepOrder.indexOf(currentNodeKey);
+        if (idx < 0) idx = 0;
+        autoPlayTimer = setInterval(() => {
+          idx = (idx + 1) % stepOrder.length;
+          selectNode(stepOrder[idx]);
+        }, 2800);
+      }
+    });
+
+    // =========================================================================
+    // TAB 2: CONCURRENCY SIMULATOR
+    // =========================================================================
+    const simSlider = document.getElementById('sim-replies');
+    const simVal = document.getElementById('sim-replies-val');
+    simSlider.addEventListener('input', () => { simVal.textContent = simSlider.value; });
+
+    function runConcurrencySim() {
+      const total = parseInt(simSlider.value, 10);
+      const aiHandled = Math.round(total * 0.70);
+      const humanTotal = total - aiHandled;
+      const qSales = Math.round(humanTotal * 0.50);
+      const qLo = Math.round(humanTotal * 0.30);
+      const qFin = humanTotal - qSales - qLo;
+
+      document.getElementById('sim-ingest-stat').textContent = `${total} req/min (200 OK)`;
+      document.getElementById('sim-ai-stat').textContent = `${aiHandled} auto (${Math.round(aiHandled/total*100)}%)`;
+      document.getElementById('sim-auto-count').textContent = `${aiHandled} msgs`;
+      document.getElementById('sim-human-count').textContent = `${humanTotal} tickets`;
+      document.getElementById('q-sales').textContent = `${qSales} locked`;
+      document.getElementById('q-lo').textContent = `${qLo} locked`;
+      document.getElementById('q-fin').textContent = `${qFin} locked`;
+
+      document.getElementById('bar-webhook').style.width = `${Math.min(95, (total / 500) * 85 + 10)}%`;
+      document.getElementById('bar-queue').style.width = `${Math.min(88, (total / 500) * 75 + 12)}%`;
+      document.getElementById('bar-ai').style.width = `${Math.min(95, (aiHandled / 350) * 85 + 10)}%`;
+    }
+    document.getElementById('btn-run-sim').addEventListener('click', runConcurrencySim);
+
+    // =========================================================================
+    // TAB 3: CIRCUIT BREAKER SIMULATOR
+    // =========================================================================
+    const cbState = { quality: 'GREEN', optOut: 0.6, backlog: 18, error: 'NONE' };
+
+    function renderCircuitBreaker() {
+      document.getElementById('cb-optout-val').textContent = `${cbState.optOut.toFixed(1)}%`;
+      document.getElementById('cb-backlog-val').textContent = `${cbState.backlog} tickets`;
+      document.getElementById('cb-err-label').textContent = cbState.error === 'NONE' ? 'None' : `Error ${cbState.error}`;
+
+      const qualLabel = document.getElementById('cb-qual-label');
+      qualLabel.textContent = cbState.quality === 'GREEN' ? 'GREEN (High)' : cbState.quality === 'YELLOW' ? 'YELLOW (Medium)' : 'RED (Low)';
+      qualLabel.style.color = cbState.quality === 'GREEN' ? 'var(--success)' : cbState.quality === 'YELLOW' ? 'var(--warning)' : 'var(--error)';
+
+      document.querySelectorAll('.cb-qual-btn').forEach(b => {
+        b.style.borderColor = b.dataset.q === cbState.quality ? 'var(--primary)' : 'var(--border)';
+      });
+      document.querySelectorAll('.cb-err-btn').forEach(b => {
+        b.style.borderColor = b.dataset.err === cbState.error ? 'var(--primary)' : 'var(--border)';
+      });
+
+      const box = document.getElementById('cb-status-box');
+      const dot = document.getElementById('cb-dot');
+      const headline = document.getElementById('cb-headline');
+      const reason = document.getElementById('cb-reason');
+      const actions = document.getElementById('cb-actions');
+
+      let status = 'RUNNING';
+      let reasons = [];
+      let actionItems = [];
+
+      if (cbState.quality === 'RED' || cbState.error === '135000' || cbState.optOut > 2.0) {
+        status = 'PAUSED_CRITICAL';
+        if (cbState.quality === 'RED') reasons.push('Quality Rating dropped to RED.');
+        if (cbState.error === '135000') reasons.push('Meta Portfolio Pacing dropped messages (Error 135000).');
+        if (cbState.optOut > 2.0) reasons.push(`Opt-out/block rate (${cbState.optOut.toFixed(1)}%) breached 2.0% safety ceiling.`);
+        actionItems = [
+          'IMMEDIATELY halt all remaining broadcast waves across the portfolio.',
+          'Keep active 1-to-1 LO customer service replies running normally.',
+          'Alert Operations Lead on Dashboard/Slack to audit audience segment & template copy before resuming.'
+        ];
+      } else if (cbState.quality === 'YELLOW' || cbState.backlog > 50) {
+        status = 'PAUSED_HOLD';
+        if (cbState.quality === 'YELLOW') reasons.push('Quality Rating slipped to YELLOW — early warning from Meta.');
+        if (cbState.backlog > 50) reasons.push(`Staff inbox backlog (${cbState.backlog} tickets) exceeded 50-ticket SLA cap.`);
+        actionItems = [
+          'Pause next scheduled wave automatically until staff clears queue / quality stabilizes.',
+          'Reduce next wave batch size from 300 → 100 schools.',
+          'Prioritize already-replied schools inside their 24h free window.'
+        ];
+      } else if (cbState.error === '131049') {
+        status = 'RUNNING_WITH_COOLDOWN';
+        reasons.push('Some recipients hit Meta’s per-user marketing frequency cap (Error 131049).');
+        actionItems = [
+          'Continue wave normally — Meta does NOT charge for 131049 drops.',
+          'Tag affected teachers for ≥24h cool-down (do NOT retry immediately).',
+          'Never mark 131049 as an invalid phone number.'
+        ];
+      } else {
+        reasons.push('All health metrics are green. Portfolio Quality is High, opt-out rate is well below 2%, and staff queue has ample capacity.');
+        actionItems = [
+          'Dispatching Wave 2 (250 opted-in schools) at controlled pacing.',
+          'Monitoring delivery, read, and opt-out webhooks in real time.',
+          'Next wave scheduled automatically in 90 minutes if SLA remains green.'
+        ];
+      }
+
+      if (status === 'PAUSED_CRITICAL') {
+        box.style.borderColor = 'var(--error)';
+        dot.style.background = 'var(--error)';
+        headline.style.color = 'var(--error)';
+        headline.textContent = 'AUTO-PAUSED (CRITICAL PROTECTION)';
+      } else if (status === 'PAUSED_HOLD') {
+        box.style.borderColor = 'var(--warning)';
+        dot.style.background = 'var(--warning)';
+        headline.style.color = 'var(--warning)';
+        headline.textContent = 'WAVE HELD (CAPACITY / EARLY WARNING)';
+      } else if (status === 'RUNNING_WITH_COOLDOWN') {
+        box.style.borderColor = 'var(--primary)';
+        dot.style.background = 'var(--primary)';
+        headline.style.color = 'var(--primary)';
+        headline.textContent = 'RUNNING — Smart 24h Cool-Down Active';
+      } else {
+        box.style.borderColor = 'var(--success)';
+        dot.style.background = 'var(--success)';
+        headline.style.color = 'var(--success)';
+        headline.textContent = 'RUNNING — Wave 2 of 10 Active';
+      }
+
+      reason.textContent = reasons.join(' ');
+      actions.innerHTML = actionItems.map(a => `<li>${a}</li>`).join('');
+    }
+
+    document.querySelectorAll('.cb-qual-btn').forEach(b => {
+      b.addEventListener('click', () => { cbState.quality = b.dataset.q; renderCircuitBreaker(); });
+    });
+    document.querySelectorAll('.cb-err-btn').forEach(b => {
+      b.addEventListener('click', () => { cbState.error = b.dataset.err; renderCircuitBreaker(); });
+    });
+    document.getElementById('cb-optout').addEventListener('input', e => {
+      cbState.optOut = parseFloat(e.target.value); renderCircuitBreaker();
+    });
+    document.getElementById('cb-backlog').addEventListener('input', e => {
+      cbState.backlog = parseInt(e.target.value, 10); renderCircuitBreaker();
+    });
+    document.getElementById('btn-reset-cb').addEventListener('click', () => {
+      cbState.quality = 'GREEN'; cbState.optOut = 0.6; cbState.backlog = 18; cbState.error = 'NONE';
+      document.getElementById('cb-optout').value = 0.6;
+      document.getElementById('cb-backlog').value = 18;
+      renderCircuitBreaker();
+    });
+
+    // =========================================================================
+    // TAB 4: ROLLOUT PHASES
+    // =========================================================================
+    const phases = [
+      {
+        id: 'p0',
+        tag: 'PHASE 0 · WEEK 1–2',
+        title: 'Compliance & Data Foundation',
+        scope: 'Setup Only',
+        mode: 'Infrastructure',
+        deliverables: [
+          'Complete Meta Business Verification & register 1 pure Cloud API number for BLINK.',
+          'Approve 4 Utility Templates (Quote Ready, LO Follow-Up, LO Confirmed, Shipped) + 1 Marketing Template (with Opt-Out button).',
+          'Clean Master School DB (Kod Sekolah KPM as Primary Key) & live Catalog/Stock feed.'
+        ],
+        gate: [
+          'Meta Portfolio verified (Tier moves from 250 → 2,000 readiness).',
+          'Webhook queue + 3–5s debounce tested with synthetic load.',
+          'All 5 templates approved in Green status.'
+        ],
+        risk: 'Zero exposure to schools; protects BLINK reputation before first message is sent.'
+      },
+      {
+        id: 'p1',
+        tag: 'PHASE 1 · WEEK 3',
+        title: 'Internal Sandbox Stress Test',
+        scope: '5–10 Internal Staff Numbers',
+        mode: 'Full Simulation',
+        deliverables: [
+          'Staff role-play as teachers running Steps 1 → 7 end-to-end.',
+          'Test all edge cases: blurry LO photos, RM amount mismatches, 2 teachers from same school chatting, >24h window lock, and STOP opt-out.',
+          'Verify collision locking (two staff opening the same school ticket simultaneously).'
+        ],
+        gate: [
+          '100% of LO mismatch tests correctly block Store Order creation.',
+          '0 duplicate replies when 2 staff handle the same inbox.',
+          'All docs (Quote, LO, Invoice, DO) archive under one Order ID.'
+        ],
+        risk: 'Catches prompt, OCR, and workflow bugs internally before touching real teachers.'
+      },
+      {
+        id: 'p2',
+        tag: 'PHASE 2 · WEEK 4–6',
+        title: 'Controlled Pilot (LO Flow)',
+        scope: '20–30 Friendly Schools',
+        mode: 'AI Co-Pilot → Semi-Auto',
+        deliverables: [
+          'Invite 20–30 friendly schools via pinned wa.me links in their existing groups to process real LO purchases via 1-to-1 Cloud API.',
+          'Week 1–2 in Co-Pilot Mode: AI drafts recommendations & LO checks; staff clicks Send/Approve.',
+          'Week 3: Turn on AI auto-reply for routine catalog & order status queries while keeping Quote/LO/Payment approval gates on staff.'
+        ],
+        gate: [
+          'Meta Quality Rating stays strictly GREEN.',
+          'LO OCR extraction accuracy > 95% on real school PDFs/photos.',
+          'First-response time < 2 min; quote turnaround time drops noticeably.'
+        ],
+        risk: 'Low volume allows close human coaching and rapid refinement of Malay book-recommendation prompts.'
+      },
+      {
+        id: 'p3',
+        tag: 'PHASE 3 · MONTH 2–4',
+        title: 'Staged Scale to 10,000 Schools',
+        scope: '30 → 200 → 1k → 2k → 10k',
+        mode: 'Full Production + Waves',
+        deliverables: [
+          'Roll out wa.me 1-to-1 transaction links across remaining school groups in batches by state.',
+          'Start small opted-in broadcast waves (200–300 schools/wave) to warm up Portfolio Tier smoothly (2k → 10k → 100k).',
+          'Monitor automated Circuit Breakers, SLA aging dashboards, and Finance payment reconciliation.'
+        ],
+        gate: [
+          'Automated tier upgrades achieved with Quality Rating Green.',
+          'Opt-out rate < 1.5% across waves; staff inbox SLA stays green during post-blast peaks.',
+          'Optional: Enable official Groups API selectively for VIP schools (≤7 members) once OBA is active.'
+        ],
+        risk: 'Controlled pacing prevents Meta Portfolio Pacing drops (135000) and avoids overwhelming Sales/Store/Finance teams.'
+      }
+    ];
+
+    function renderRollout(activeId = 'p0') {
+      const container = document.getElementById('rollout-cards');
+      container.innerHTML = phases.map(p => `
+        <div class="node-card ${p.id === activeId ? 'active' : ''} rounded-xl p-3.5 space-y-1.5" data-phase="${p.id}">
+          <span class="chip-primary text-xs font-bold px-2 py-0.5 rounded">${p.tag}</span>
+          <div class="font-bold text-sm mt-1">${p.title}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Scope: <strong class="text-[var(--foreground)]">${p.scope}</strong></div>
+          <div class="text-xs text-[var(--muted-foreground)]">Mode: ${p.mode}</div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-phase]').forEach(el => {
+        el.addEventListener('click', () => renderRollout(el.dataset.phase));
+      });
+
+      const active = phases.find(p => p.id === activeId);
+      document.getElementById('rollout-detail').innerHTML = `
+        <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold uppercase mb-2" style="color: var(--primary);">Key Deliverables (${active.tag})</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs leading-relaxed">
+            ${active.deliverables.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold uppercase mb-2" style="color: var(--success);">Graduation Gate Criteria</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs leading-relaxed">
+            ${active.gate.map(g => `<li>${g}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[var(--sidebar)] border border-[var(--border)] flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase mb-2" style="color: var(--warning);">Why This Phase Matters</div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)]">${active.risk}</p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            Operational Mode: <strong class="text-[var(--foreground)]">${active.mode}</strong>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize all tabs
+    selectNode('s1');
+    runConcurrencySim();
+    renderCircuitBreaker();
+    renderRollout('p0');
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "summary": "Interactive visual flow and architecture explorer for the BLINK 10,000-school WhatsApp AI & LO Purchasing System. Includes: (1) Interactive 4-swimlane End-to-End LO Purchase Flow (Steps 1-7) with step-by-step walkthrough, WhatsApp message previews, API rules, DB states, and exception branches; (2) High-Volume Concurrency & Routing Architecture with live 300-reply load simulator; (3) Safe Broadcast & Anti-Ban Circuit Breaker simulator; and (4) Phased Pilot Rollout Roadmap from 20 schools to 10,000 schools.",
+  "updatedAt": "2026-11-30T07:04:14.020068500Z",
+  "userFacing": true
+}
